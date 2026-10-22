@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nitin Raj | Profile Credentials</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Arial,Helvetica,sans-serif;background:#f4f7fb;color:#172033;display:flex;align-items:center;justify-content:center;padding:22px}
+.card{width:min(100%,460px);background:#fff;border:1px solid #e3e9f2;border-radius:22px;padding:28px 24px;box-shadow:0 16px 45px rgba(20,40,80,.10);text-align:center}
+.avatar{width:70px;height:70px;border-radius:50%;margin:0 auto 14px;background:#e9f7ef;color:#198754;display:grid;place-items:center;font-size:32px;font-weight:700}
+h1{font-size:27px;margin:8px 0}.sub{color:#596579;margin:0 0 22px;overflow-wrap:anywhere}
+label{display:block;text-align:left;font-size:13px;font-weight:700;margin:14px 0 7px}
+input{width:100%;padding:12px;border:1px solid #ccd5e2;border-radius:10px;font-size:15px;outline:none}input:focus{border-color:#315c94;box-shadow:0 0 0 3px #315c941c}
+.captcha-row{display:flex;gap:10px;align-items:center}.challenge{background:#eef2f8;border:1px dashed #a9b6c9;border-radius:10px;padding:12px 14px;font-weight:700;white-space:nowrap}
+button{border:0;background:#172b4d;color:#fff;padding:13px 18px;border-radius:11px;font-size:15px;font-weight:700;cursor:pointer;width:100%;margin-top:18px}button:hover{background:#24436f}
+.error{display:none;color:#b42318;font-size:13px;text-align:left;margin-top:10px}.profile{display:none;margin-top:20px;padding-top:20px;border-top:1px solid #e6ebf2}
+.status{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:9px 14px;background:#e8f7ee;color:#187442;font-weight:700;font-size:14px}.dot{width:8px;height:8px;background:#20a45a;border-radius:50%}
+.note{font-size:13px;color:#687386;line-height:1.5;margin:15px 0}.cert{display:none;margin-top:20px;text-align:left}.cert img{display:block;width:100%;height:auto;border:1px solid #e2e7ef;border-radius:8px}.cert-note{font-size:12px;color:#687386;line-height:1.5;margin:10px 0 0}
+.secondary{background:#fff;color:#172b4d;border:1px solid #cbd5e1}.footer{font-size:11px;color:#98a1b0;margin-top:20px}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="avatar" aria-hidden="true">✓</div>
+  <h1>View Profile Credentials</h1>
+  <p class="sub">Enter the email associated with this profile and complete the check to continue.</p>
+  <form id="verifyForm">
+    <label for="email">Email address</label>
+    <input id="email" type="email" placeholder="Enter email address" autocomplete="email" required>
+    <label for="captcha">Captcha check</label>
+    <div class="captcha-row">
+      <div class="challenge" id="challenge" aria-live="polite">7 + 4 = ?</div>
+      <input id="captcha" inputmode="numeric" placeholder="Your answer" required>
+    </div>
+    <button type="submit">Continue</button>
+    <div class="error" id="error" role="alert"></div>
+  </form>
+
+  <section class="profile" id="profile">
+    <h1>NITIN RAJ</h1>
+    <p class="sub">nitinraj230900@gmail.com</p>
+    <div class="status"><span class="dot"></span> Profile Details Confirmed</div>
+    <p class="note">The email and captcha check were completed on this page.</p>
+    <button type="button" id="showBtn">Show Credentials</button>
+    <section class="cert" id="credentials">
+      <h2 style="font-size:18px;margin:0 0 12px">Certificate</h2>
+      <img src="certificate.png" alt="Certificate image supplied by the profile owner">
+      <!-- <p class="cert-note">This image was supplied by the profile owner. Certificate authenticity must be confirmed with the issuing organization.</p> -->
+    </section>
+  </section>
+  <!-- <div class="footer">Personal profile page · Demo email and captcha checks only</div> -->
+</main>
+<script>
+const expectedEmail = "nitinraj230900@gmail.com";
+const form = document.getElementById("verifyForm");
+const email = document.getElementById("email");
+const captcha = document.getElementById("captcha");
+const challenge = document.getElementById("challenge");
+const error = document.getElementById("error");
+const profile = document.getElementById("profile");
+const credentials = document.getElementById("credentials");
+const showBtn = document.getElementById("showBtn");
+let answer;
+function newChallenge(){
+  const a = Math.floor(Math.random()*8)+2;
+  const b = Math.floor(Math.random()*8)+1;
+  answer = a+b;
+  challenge.textContent = `${a} + ${b} = ?`;
+}
+newChallenge();
+form.addEventListener("submit", function(e){
+  e.preventDefault();
+  error.style.display = "none";
+  if(email.value.trim().toLowerCase() !== expectedEmail){
+    error.textContent = "Please enter the email address associated with this profile.";
+    error.style.display = "block";
+    newChallenge(); captcha.value = ""; return;
+  }
+  if(Number(captcha.value.trim()) !== answer){
+    error.textContent = "Captcha answer is incorrect. Please try again.";
+    error.style.display = "block";
+    newChallenge(); captcha.value = ""; return;
+  }
+  form.style.display = "none";
+  profile.style.display = "block";
+});
+showBtn.addEventListener("click", function(){
+  const open = credentials.style.display === "block";
+  credentials.style.display = open ? "none" : "block";
+  showBtn.textContent = open ? "Show Credentials" : "Hide Credentials";
+});
+</script>
+</body>
+</html>
